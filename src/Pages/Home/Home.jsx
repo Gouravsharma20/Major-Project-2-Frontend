@@ -65,12 +65,12 @@ export default function Home() {
     }
 
     function goToProposalSentLead() {
-        navigate("/contractedLeads")
+        navigate("/proposalSent")
     }
 
 
     function goToClosedLead() {
-        navigate("/contractedLeads")
+        navigate("/closedLeads")
     }
 
     function leadManagement() {
@@ -160,11 +160,7 @@ export default function Home() {
       </ul>
     )}
   </div>
-</div>
-
-
-                    
-                        
+</div>  
                     <div>
                         <h2 style={{border:"2px" , display: "inline-block", padding:"8px", color:"blue"}}>Lead status</h2>
                         <div className='leadStatusRow new'><img src={newLeadLogo}/> New:<b> {lead.filter((lead)=>lead.status === "New").length}</b> Leads</div>

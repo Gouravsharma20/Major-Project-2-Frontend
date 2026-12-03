@@ -8,6 +8,8 @@ import { toast, ToastContainer } from "react-toastify";
 
 import { useNavigate } from 'react-router-dom';
 
+import BackLink from "../Components/BackLink";
+
 
 
 
@@ -65,27 +67,33 @@ export default function AddagentForm() {
     return (
         <div className="row container-fluid">
             <div className="col-3 left-sidebar">
-                <h2>sidebar</h2>
-                <Link to={"/"}>Back to Dashbaord</Link>
+                <div className="sidebarInner">
+                    <BackLink />
+                </div>
             </div>
 
             <div className="col-9">
 
+            <div style={{margin:"20px"}}></div>
+
             <div>Agent Name : <input
+            className="defaultInputBox"
             type="text"
             placeholder="agent name"
             value={name}
             onChange={(e)=>{setName(e.target.value)}}
             />
             </div>
+            <br/>
             <div>Agent Email : <input
+            className="defaultInputBox"
             type="text" 
             placeholder="agent email"
             value={email}
             onChange={(e)=>setEmail(e.target.value)}
             /></div>
+            <br/>
             <button className="btn btn-sm defaultButton" onClick={handleSubmit}>Add agent</button>
-
             </div>
 
             

@@ -1,0 +1,25 @@
+.lead-type-page { padding: 12px 20px; }
+
+.lead-empty { color: #6c757d; }
+
+
+.lead-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.lead-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.lead-card-name { margin: 0; font-weight: 600; }
+.lead-card-meta { font-size: 0.9rem; color: #6c757d; }

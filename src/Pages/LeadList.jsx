@@ -2,6 +2,8 @@ import { useContext } from "react";
 
 import LeadContext from "../Context/LeadContext";
 
+import "./LeadList.css"
+
 export default function LeadList({status}) {
 
     const {lead,leadLoading} = useContext(LeadContext)
@@ -14,11 +16,11 @@ export default function LeadList({status}) {
 
     return (
         filteredLead.map((lead)=>(
-        <div key={lead._id}>
-        <h1>Name : {lead.name}</h1>
-        <h2>Source : {lead.source}</h2>
-        <h2>Status : {lead.status}</h2>
-        <h2>Priority : {lead.priority}</h2>
+        <div className="lead-card" key={lead._id}>
+        <h4><strong>Name :</strong> {lead.name}</h4>
+        <h4><strong>Source :</strong> {lead.source}</h4>
+        <h4><strong>Status :</strong> {lead.status}</h4>
+        <h4><strong>Priority :</strong> {lead.priority}</h4>
         <hr/>
         </div>
         ))

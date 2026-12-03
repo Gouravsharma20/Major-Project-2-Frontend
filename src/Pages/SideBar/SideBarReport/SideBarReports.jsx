@@ -71,7 +71,7 @@ export default function SideBarReport() {
                     <div className="charts-grid" style={{ paddingBottom: 0 }}>
 
     <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
-        <button className="leadStyle" onClick={() => navigate("/leads/closedLeads")}>
+        <button className="leadStyle" onClick={() => navigate("/closedLeads")}>
             Closed leads: {closedLeadLength}
         </button>
         <button className="leadStyle" onClick={() => navigate("/leads/leadInPipeline")}>
@@ -84,14 +84,10 @@ export default function SideBarReport() {
     </div>
 
     <div>
-        <button className="leadStyle" onClick={() => navigate("/leads/allLeadsType")}>leads type</button>
+        <button className="leadStyle" onClick={() => navigate("/leads/allLeadsType")}>leads status distribution</button>
     </div>
 
-</div>
-                    
-                    
-
-                    
+</div>          
 
                     <div className="charts-grid">
                         <div className="dataCard closedAndOpen">

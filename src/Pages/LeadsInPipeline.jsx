@@ -30,9 +30,13 @@ export default function ClosedLeads() {
                     {leadsInPipeline.length === 0 && <p>No closed leads found.</p>}
 
                     {leadsInPipeline.map((l) => (
-                        <p key={l._id}>
-                            {l.name} ({leadAgentName(l.salesAgent)})
-                        </p>
+                        <div className="lead-card" key={l._id}>
+                            <h4><strong>Name : </strong>{l.name}</h4>
+                            <h4><strong>Source : </strong>{l.source}</h4>
+                            <h4><strong>Status : </strong>{l.status}</h4>
+                            <h4><strong>Priority : </strong>{l.priority}</h4>
+                            <h4><strong>Agent Name : </strong>{leadAgentName(l.salesAgent)}</h4>
+                        </div>
                     ))}
                 </div>
             </div>

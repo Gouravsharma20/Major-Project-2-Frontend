@@ -18,10 +18,6 @@
     flex-shrink: 0;
 }
 
-/* .leadContainer:hover .sideBarButton {
-    color:#3175FB;
-    background-color: #E6F0FD;
-} */
 
 
 
@@ -73,10 +69,6 @@
     align-items: center;
     justify-content: center;
 }
-
-/* .quickFilterLead:hover {
-    background-color: #71a1e8;
-} */
 
 
 .quickFilterLead:hover {
@@ -188,6 +180,33 @@
 .leadStatusRow.proposalSent  { --status-baground: #FDEEE6; --status-color: #E8590C; }
 .leadStatusRow.closed    { --status-baground: #FCE8EC; --status-color: #D6336C; }
 
+
+.lead-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.lead-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.lead-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.lead-card-name { margin: 0; font-weight: 600; }
+.lead-card-meta { font-size: 0.9rem; color: #6c757d;}
 
 
 
@@ -306,6 +325,7 @@
 }
 
 .defaultInputBox {
+    margin-left: 15px;
     padding: 11px 15px;
     border: 1px solid #CBD5E1;
     border-radius: 10px;
@@ -327,6 +347,17 @@
 
 .defaultInputBox::placeholder {
     color: #94A3B8;
+}
+
+.lead-field {
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  max-width: 500px;
 }
 
 

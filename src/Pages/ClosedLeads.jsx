@@ -25,10 +25,6 @@ export default function ClosedLeads() {
                     {closedLeads.length === 0 && <p>No closed leads found.</p>}
                     <LeadList status={"Closed"}/>
                 </div>
-
-
-
-
             </div>
         </div>
     )

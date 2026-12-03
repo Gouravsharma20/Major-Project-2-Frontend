@@ -1,44 +1,3 @@
-// import { useContext } from "react"
-// import { Link,Navigate, useNavigate} from "react-router-dom"
-// import LeadContext from "../Context/LeadContext"
-
-// import BackLink from "../Components/BackLink"
-
-// export default function AllLeadsType() {
-//     const navigate = useNavigate()
-//     const { lead = [], salesAgent = [] } = useContext(LeadContext)
-
-//     const leadsInPipeline = lead.filter((l) => l.status != "Closed")
-
-//     function leadAgentName(agent) {
-//         const id = agent?._id ?? agent
-//         const found = salesAgent.find((a) => String(a._id) === String(id))
-//         return found ? found.name : "unknown agent"
-//     }
-
-//     return (
-//         <div className="container-fluid">
-//             <div className="row">
-//                 <div className="col-3 left-sidebar">
-//                      <div className="sidebarInner">
-//                         <BackLink />
-//                     </div>
-//                 </div>
-
-//                 <div className="col-9" style={{display:"flex", flexDirection:"column"}}>
-
-//                     <button onClick={()=> navigate("/newLeads")} className="leadStyle">New</button>
-//                     <button onClick={()=> navigate("/contractedLeads")} className="leadStyle">Contacted</button>
-//                     <button onClick={()=> navigate("/qualifiedLeads")} className="leadStyle">Qualified</button>  
-//                     <button onClick={()=> navigate("/proposalSent")} className="leadStyle">Proposal Sent</button>  
-//                     <button onClick={()=> navigate("/leads/closedLeads")} className="leadStyle">Closed</button>  
-//                 </div>
-//             </div>
-//         </div>
-//     )
-// }
-
-
 import { useContext } from "react"
 import { useNavigate } from "react-router-dom"
 
@@ -103,7 +62,7 @@ export default function AllLeadsType() {
                                         <div className="fw-semibold">{card.status}</div>
                                         <small className="text-muted">{card.description}</small>
                                     </div>
-
+                                    
                                     <span className="fs-4 fw-semibold">{countOf(card.status)}</span>
                                     <span className="text-muted fs-5">›</span>
                                 </div>

@@ -15,7 +15,7 @@ import LeadContext from '../Context/LeadContext'
 
 
 export default function LeadByIdDetails() {
-    const { updateLeadInList } = useContext(LeadContext)
+    const { updateLeadInList,salesAgent } = useContext(LeadContext)
     const { id } = useParams()
     const [lead, setLead] = useState(null)   
     const [loading, setLoading] = useState(true)   
@@ -65,7 +65,7 @@ export default function LeadByIdDetails() {
             source:lead.source,
             status:lead.status,
             priority:lead.priority,
-            timeToClose:lead.timeToClose
+            timeToClose:lead.timeToClose        
         })
         setIsEditing(true)
     }
@@ -92,9 +92,9 @@ export default function LeadByIdDetails() {
             )
             if (editLeadResponse.ok) {
                 const data = await editLeadResponse.json()
-                const merged = data.updatedLead ?? {...lead,...editLead}
-                setLead(merged)
-                updateLeadInList(merged)
+                const updated = data.updatedLead ?? editLead
+                setLead(prev => ({...prev,...updated}))
+                updateLeadInList({...lead,...updated})
                 setIsEditing(false)
                 toast.success("lead updated successfully")
             } else {
@@ -116,6 +116,8 @@ export default function LeadByIdDetails() {
         setEditLead(null)
         setSaveError(false)
     }
+
+    
 
     async function addComment(commentToAdd) {
         setCommentLoading(true)
@@ -170,6 +172,9 @@ export default function LeadByIdDetails() {
             </Link>
         </div>)
 
+    const agentName = salesAgent.find(a => a._id === lead.salesAgent)?.name
+
+
     return (
         <>
             <div className="row container-fluid">
@@ -180,15 +185,14 @@ export default function LeadByIdDetails() {
             </div>
             <div className="col main-home">
                 <h2 style={{textAlign:"center",marginTop:"6px"}}> Lead details</h2>
-
                 {!isEditing ? (
                     <>
-                    <h4>Lead name : {lead.name}</h4>
-                    <h4>Lead agent : {lead.salesAgent}</h4>
-                    <h4>Lead Source : {lead.source}</h4>
-                    <h4>Lead Status : {lead.status}</h4>
-                    <h4>Priority : {lead.priority}</h4>
-                    <h4>Time to Close : {lead.timeToClose}</h4>
+                    <h4 className='lead-field'>Lead name : {lead.name}</h4>
+                    <h4 className='lead-field'>Agent name : {agentName || "unknown agent"}</h4>
+                    <h4 className='lead-field'>Lead Source : {lead.source}</h4>
+                    <h4 className='lead-field'>Lead Status : {lead.status}</h4>
+                    <h4 className='lead-field'>Priority : {lead.priority}</h4>
+                    <h4 className='lead-field'>Time to Close : {lead.timeToClose}</h4>
                 <hr/>
 
                 <button className = "defaultButton" onClick={handleStartEdit}>
@@ -202,12 +206,19 @@ export default function LeadByIdDetails() {
                             Name : <input className="defaultInputBox" type='text' name='name' value={editLead.name} onChange={handleEditChange} />
                         </label>
 
-                        <label>
-                            Sales Agent : <input className="defaultInputBox" type='text' name='salesAgent' value={editLead.salesAgent} onChange={handleEditChange} />
-                        </label>
+                        <br/>
 
                         <label>
-                            Source
+    Agent name :
+    <select className="defaultInputBox" name="salesAgent" value={editLead.salesAgent} onChange={handleEditChange}>
+        {salesAgent?.map(a => <option key={a._id} value={a._id}>{a.name}</option>)}
+    </select>
+</label>
+
+                        <br/>
+
+                        <label>
+                            Source :
                             <select className="defaultInputBox" name="source" value={editLead.source} onChange={handleEditChange}>
                                 <option value="Website">Website</option>
                                 <option value="Referral">Referral</option>
@@ -218,8 +229,10 @@ export default function LeadByIdDetails() {
                             </select>
                         </label>
 
+                        <br/>
+
                         <label>
-                            Status
+                            Status :
                             <select className="defaultInputBox" name="status" value={editLead.status} onChange={handleEditChange}>
                                 <option value="New">New</option>
                                 <option value="Contacted">Contacted</option>
@@ -229,9 +242,11 @@ export default function LeadByIdDetails() {
                             </select>
                         </label>
 
+                        <br/>
+
 
                         <label>
-                            Priority
+                            Priority :
                             <select className="defaultInputBox" name="priority" value={editLead.priority} onChange={handleEditChange}>
                                 <option value="High">High</option>
                                 <option value="Medium">Medium</option>
@@ -239,8 +254,10 @@ export default function LeadByIdDetails() {
                             </select>
                         </label>
 
+                        <br/>
+
                         <label>
-                            Time to Close (days)
+                            Time to Close (days) :
                             <input  className="defaultInputBox"
                                 type="number"
                                 name="timeToClose"
@@ -248,6 +265,8 @@ export default function LeadByIdDetails() {
                                 onChange={handleEditChange}
                             />
                         </label>
+
+                        <br/>
 
                         {saveError && <p className='text-danger'>Failed to save. Try again.</p>}
 
@@ -267,7 +286,6 @@ export default function LeadByIdDetails() {
                 <hr/>
                 {lead.comments?.map((item) => (
                     <div key={item._id}>
-                    <h4>{item.author}</h4>
                 <small>{new Date(item.createdAt).toLocaleString()}</small>
             <p>{item.comment}</p>
         <hr />

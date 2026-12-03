@@ -26,7 +26,7 @@ import AddagentForm from './Pages/addAgentForm';
 
 import QualifiedLead from './Pages/QualifiedLead';
 
-import ProposalSent from './Pages/ProposalSent'
+import ProposalSent from './Pages/ProposalSent';
 
 import GetAgentById from './Pages/GetAgentById';
 
@@ -35,7 +35,7 @@ import GetAgentById from './Pages/GetAgentById';
 
 
 
-import Navbar from './Components/Navbar'
+import Navbar from './Components/Navbar';
 import Footer from './Components/Footer';
 import LeadForm from './Pages/LeadForm';
 
@@ -43,7 +43,7 @@ import NewLead from './Pages/NewLead';
 
 import ContractedLead from './Pages/ContractedLead';
 import ClosedLeads from './Pages/ClosedLeads';
-import LeadsInPipeline from './Pages/LeadsInPipeline'
+import LeadsInPipeline from './Pages/LeadsInPipeline';
 import LeadClosedBySalesAgent from './Pages/LeadClosedBySalesAgent';
 import AllLeadsType from './Pages/AllLeadsType';
 
@@ -158,19 +158,6 @@ function App() {
     allSalesAgent()
   },[])
 
-
-
-
-  ////////////////////////////////////////
-
-  // a function for update lead in list 
-
-  // lead is an array of all leads now in get lead by id if any one lead is updated it should get updated in leads as well , so that our leads list is always be the list of all edited leads, 
-
-  // in short prev list is the list of all the list elements , and updatedlead is the singe lead which is updated just now 
-
-  // so we are comparing it with updated lead if leads match , we are comparing them 
-
   
 
 
@@ -218,8 +205,6 @@ function updateLeadInList(updatedLead) {
         <Route path='/contractedLeads' element={<ContractedLead/>}/>
         <Route path='/qualifiedLeads' element={<QualifiedLead/>} />
         <Route path='/proposalSent' element={<ProposalSent/>} />
-        {/* <Route path='/newLeads' element={<NewLead/>} />
-        <Route path='/newLeads' element={<NewLead/>} />  */}
         <Route path='/allLeads' element={<SideBarLeads/>}/>
         <Route path='/leadById/:id' element={<LeadByIdDetails/>}/>
         <Route path='/sales' element={<SideBarSales/>}/>
@@ -228,7 +213,7 @@ function updateLeadInList(updatedLead) {
         <Route path='/agent/:agentId' element={<GetAgentById/>}/>
         <Route path='/reports' element={<SideBarReports/>}/>
         <Route path='/settings' element={<SideBarSettings/>}/>
-        <Route path='/leads/closedLeads' element={<ClosedLeads/>}/>
+        <Route path='/closedLeads' element={<ClosedLeads/>}/>
         <Route path='/leads/leadInPipeline' element={<LeadsInPipeline/>}/>
         <Route path='/leads/leadsClosedBySalesAgent' element={<LeadClosedBySalesAgent/>}/>
         <Route path='/leads/allLeadsType' element={<AllLeadsType/>} />

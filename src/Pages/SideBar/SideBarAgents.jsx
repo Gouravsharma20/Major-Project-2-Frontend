@@ -84,7 +84,8 @@ export default function SideBarAgents() {
                                 ))}
                             </tbody>
                         </table>
-                    </div>                    
+                        <Link to={"/agent/addAgent"} className="btn btn-sm defaultButton">Add new agent</Link>
+                    </div>                 
                 </div>
             </div>
         </div>

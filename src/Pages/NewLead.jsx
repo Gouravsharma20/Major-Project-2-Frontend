@@ -8,13 +8,9 @@ import BackLink from "../Components/BackLink";
 
 export default function NewLead() {
      const { lead = [] } = useContext(LeadContext)
-
     const newLeads = lead.filter((l) => l.status === "New")
-    return (
-
-        
+    return (  
     <>
-
     <div className="container-fluid">
             <div className="row">
                 <div className="col-3 left-sidebar">
