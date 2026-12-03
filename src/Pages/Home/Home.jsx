@@ -126,7 +126,10 @@ export default function Home() {
                         </div>
                 </div>
                 <div className="col-9 main-home" style={{ minWidth: 0 }}>
-                    <h1 style={{display: "block", color:"black", fontSize:"42px", fontWeight:"bold",lineHeight:"1.1", marginTop:"10px",marginBottom:"0px"}}>Anvaya CRM Dashboard</h1>
+                    <div style={{display:"flex", flexDirection:"row", justifyContent:"space-between"}}>
+                        <h1 style={{display: "block", color:"black", fontSize:"42px", fontWeight:"bold",lineHeight:"1.1", marginTop:"10px",marginBottom:"0px"}}>Anvaya CRM Dashboard</h1>
+                        <Link className="add-lead-btn" to={"/LeadForm"}> + add new lead</Link>
+                    </div>
                     <p style={{color : "#606C86" , fontSize:"16px",marginBottom:"10px"}}>Manage your leads, track progress and grow your bussiness.</p>
 
 
@@ -176,7 +179,7 @@ export default function Home() {
                     </div>
                     <div>
                         <p style={{border:"2px", padding:"8px", color:"blue"}}>
-                            <p>quick filter :</p>
+                            <h2>quick filter </h2>
                             <div>
                                 <button className='quickFilterLead new' onClick={goToNewLead}><img className='filterLogo' src={newLeadLogo}/>New Leads <p className='filterQnt'>{lead.filter((lead)=>lead.status === "New").length}</p></button>
                                 <button className='quickFilterLead contacted' onClick={goToContractedLead}><img className='filterLogo' src={contactedLead}/>Contracted <p className='filterQnt'>{lead.filter((lead)=>lead.status === "Contacted").length}</p></button>
@@ -186,7 +189,7 @@ export default function Home() {
                             </div>
                             
                         </p>
-                        <Link className='defaultButton' to={"/LeadForm"}> + add new lead</Link>
+                       
                     </div>
                 </div>
             </div>

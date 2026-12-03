@@ -1,15 +1,7 @@
-// export default function Footer() {
-//     return (
-//         <div style={{backgroundColor:"#E7EDF4",color:"black"}}>
-//             <h2 style={{margin:25,color:"#64748B "}}>@ 2026 CRM. All rights reserved.</h2>
-//         </div>
-//     )
-// }
-
-
 export default function Footer() {
     return (
         <footer className="text-center mt-4 text-muted small">
+            <hr/>
                 <p className="mb-1">
                     &copy; {new Date().getFullYear()} Avanya. All rights reserved.
                 </p>

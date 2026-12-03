@@ -76,6 +76,8 @@ export default function AddagentForm() {
 
             <div style={{margin:"20px"}}></div>
 
+            <h2 className="pageHeading">Add new agent</h2>
+
             <div>Agent Name : <input
             className="defaultInputBox"
             type="text"

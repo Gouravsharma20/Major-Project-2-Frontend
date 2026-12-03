@@ -48,6 +48,7 @@ export default function SideBarAgents() {
                 </div>
 
                 <div className="col-9">
+                    <h2 className="pageHeading">List of Agents</h2>
                     <div className="table-responsive">
                         <table className="table table-hover table-bordered align-middle">
                             <thead className="table-dark">

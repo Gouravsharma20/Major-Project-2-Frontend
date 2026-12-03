@@ -21,6 +21,7 @@ export default function SideBarLeads() {
                 </div>
 
                 <div className="col-9">
+                    <h2 className="pageHeading">List of all leads</h2>
                     <div className="table-responsive">
                         <table className="table table-hover table-bordered align-middle">
                             <thead className="table-dark">

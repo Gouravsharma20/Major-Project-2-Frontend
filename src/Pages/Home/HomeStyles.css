@@ -18,6 +18,31 @@
     flex-shrink: 0;
 }
 
+.add-lead-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 20px;
+  gap: 8px;
+  color: black;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.add-lead-btn:hover {
+  color: black;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.35);
+}
+
+.add-lead-btn:active {
+  transform: translateY(0);
+}
+
 
 
 
@@ -359,6 +384,8 @@
   border-radius: 6px;
   max-width: 500px;
 }
+
+
 
 
 
