@@ -78,7 +78,7 @@ export default function SideBarAgents() {
                                         </td>
                                         <td>
                                             <Link to={`/agent/${item._id}`} className="btn btn-sm btn-primary">
-                                            View leads
+                                                View Leads 
                                             </Link>
                                         </td>
                                     </tr>

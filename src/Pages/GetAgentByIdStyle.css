@@ -1,0 +1,17 @@
+.closedBadge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 12px;
+    border-radius: 20px;
+
+    background-color: #fee2e2;
+    color: #b91c1c;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+
+    border: 1px solid #fecaca;
+}
