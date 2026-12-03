@@ -15,7 +15,7 @@ const STATUS_CARDS = [
     { status: "Contacted", description: "Reached out, waiting on a reply", icon: contactedLead, bg: "#E2F5E5", route: "/contractedLeads" },
     { status: "Qualified", description: "Confirmed as a good fit", icon: qualified, bg: "#EEE7FD", route: "/qualifiedLeads" },
     { status: "Proposal Sent", description: "Proposal shared, decision pending", icon: proposalSent, bg: "#FEEEE1", route: "/proposalSent" },
-    { status: "Closed", description: "Deals that are won or finished", icon: closedLead, bg: "#FDE6EA", route: "/leads/closedLeads" },
+    { status: "Closed", description: "Deals that are won or finished", icon: closedLead, bg: "#FDE6EA", route: "/closedLeads" },
 ]
 
 export default function AllLeadsType() {
