@@ -136,7 +136,7 @@ export default function Home() {
                     <div className="card border-0 shadow-sm mb-3">
   <div className="card-body">
     <div className="d-flex justify-content-between align-items-center mb-2">
-      <h6 className="mb-0">New leads</h6>
+      <h4 className="pageHeading mb-0">New leads</h4>
       <button
         className="btn btn-sm btn-outline-secondary"
         onClick={() => navigate("/allLeads")}
@@ -179,7 +179,7 @@ export default function Home() {
                     </div>
                     <div>
                         <p style={{border:"2px", padding:"8px", color:"blue"}}>
-                            <h2>quick filter </h2>
+                            <h2>Quick filter </h2>
                             <div>
                                 <button className='quickFilterLead new' onClick={goToNewLead}><img className='filterLogo' src={newLeadLogo}/>New Leads <p className='filterQnt'>{lead.filter((lead)=>lead.status === "New").length}</p></button>
                                 <button className='quickFilterLead contacted' onClick={goToContractedLead}><img className='filterLogo' src={contactedLead}/>Contracted <p className='filterQnt'>{lead.filter((lead)=>lead.status === "Contacted").length}</p></button>
