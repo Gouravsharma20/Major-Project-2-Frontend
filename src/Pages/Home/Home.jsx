@@ -181,10 +181,10 @@ export default function Home() {
                         <p style={{border:"2px", padding:"8px", color:"blue"}}>
                             <h2>Quick filter </h2>
                             <div>
-                                <button className='quickFilterLead new' onClick={goToNewLead}><img className='filterLogo' src={newLeadLogo}/>New Leads <p className='filterQnt'>{lead.filter((lead)=>lead.status === "New").length}</p></button>
-                                <button className='quickFilterLead contacted' onClick={goToContractedLead}><img className='filterLogo' src={contactedLead}/>Contracted <p className='filterQnt'>{lead.filter((lead)=>lead.status === "Contacted").length}</p></button>
+                                <button className='quickFilterLead new' onClick={goToNewLead}><img className='filterLogo' src={newLeadLogo}/>New <p className='filterQnt'>{lead.filter((lead)=>lead.status === "New").length}</p></button>
+                                <button className='quickFilterLead contacted' onClick={goToContractedLead}><img className='filterLogo' src={contactedLead}/>Contacted <p className='filterQnt'>{lead.filter((lead)=>lead.status === "Contacted").length}</p></button>
                                 <button className='quickFilterLead qualified' onClick={goToQualifiedLead}><img className='filterLogo' src={qualified}/>Qualified <p className='filterQnt'>{lead.filter((lead)=>lead.status === "Qualified").length}</p></button>
-                                <button className='quickFilterLead proposalSent' onClick={goToProposalSentLead}><img className='filterLogo' src={proposalSent}/>Proposal Sent <p className='filterQnt'>{lead.filter((lead)=>lead.status === "Proposal Sent").length}</p></button>
+                                <button className='quickFilterLead proposalSent' onClick={goToProposalSentLead}><img className='filterLogo' src={proposalSent}/>Proposal-Sent <p className='filterQnt'>{lead.filter((lead)=>lead.status === "Proposal Sent").length}</p></button>
                                 <button className='quickFilterLead closed' onClick={goToClosedLead}><img className='filterLogo' src={closedLead}/>Closed <p className='filterQnt'>{lead.filter((lead)=>lead.status === "Closed").length}</p></button>
                             </div>
                             
