@@ -41,6 +41,18 @@ export default function LeadForm() {
             toast.error("Please fill all the fields")
             return
         }
+
+        if (!/[a-zA-Z]/.test(leadName.trim())) {
+    toast.error("Lead name must contain at least one letter");
+    return;
+}
+
+         if (timeToClose === "" || isNaN(Number(timeToClose)) || Number(timeToClose) <= 0) {
+    toast.error("Time to close must be a valid positive number");
+    return;
+}
+
+
         setLeadFormLeading(true)
         try {
             const response = await addLead({

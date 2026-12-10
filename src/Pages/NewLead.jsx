@@ -21,7 +21,7 @@ export default function NewLead() {
 
                 <div className="col-9">
                     <h2 className="pageHeading">New leads <span>({newLeads.length})</span></h2>
-                    {newLeads.length === 0 && <p>No closed leads found.</p>}
+                    {newLeads.length === 0 && <p>No new leads found.</p>}
                     <LeadList status={"New"}/>
                 </div>
             </div>

@@ -3,7 +3,7 @@ export default function Footer() {
         <footer className="text-center mt-4 text-muted small">
             <hr/>
                 <p className="mb-1">
-                    &copy; {new Date().getFullYear()} Avanya. All rights reserved.
+                    &copy; {new Date().getFullYear()} Anvaya. All rights reserved.
                 </p>
                 <p className="mb-0">
                     <a href="/terms" className="text-muted text-decoration-none me-3">

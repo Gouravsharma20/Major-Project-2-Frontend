@@ -79,51 +79,33 @@ export default function Home() {
 
     const topNewLeads = lead.filter((l) => l.status === "New").slice(0, 3);
 
+    const sideBarItems = [
+    { label: "Leads",    path: "/allLeads", icon: SideBarAgents,   bg: "#E6F0FD" },
+    { label: "Sales",    path: "/sales",    icon: SideBarLeads,    bg: "#EEE7FD" },
+    { label: "Agents",   path: "/agents",   icon: SideBarReport,   bg: "#E2F5E5" },
+    { label: "Reports",  path: "/reports",  icon: SideBarSales,    bg: "#FEEEE1" },
+    { label: "Settings", path: "/settings", icon: SideBarSettings, bg: "#E1E5F8" },
+]
+
     return (
         <div className='container-fluid'>
             <div className="row">
                 <div className="col-3 left-sidebar">
-                        <div className='sideBar'>
-                            <div className="leadContainer leads">
-                                <img style={{backgroundColor:"#E6F0FD", borderRadius:"50%", padding:"8px"}} src={SideBarAgents}/>
-                                <button className='sideBarButton' onClick={()=>{navigate("/allLeads")}}> Leads</button>
-                            </div>
-
-                            <hr/>
-
-                            <div className="leadContainer sales">
-                                <img style={{backgroundColor:"#EEE7FD", borderRadius:"50%", padding:"8px"}} src={SideBarLeads} height="45" />
-                                <button className='sideBarButton' onClick={()=>{navigate("/sales")}}>Sales</button>
-                            </div>
-
-                            <hr/>
-
-
-                            <div className="leadContainer agents">
-                                <img style={{backgroundColor:"#E2F5E5", borderRadius:"50%", padding:"8px"}} src={SideBarReport} height="45" />
-                                <button className='sideBarButton' onClick={()=>{navigate("/agents")}}>Agents</button>
-                            </div>
-
-                            <hr/>
-
-
-                            <div className="leadContainer reports">
-                                <img style={{backgroundColor:"#FEEEE1", borderRadius:"50%", padding:"8px"}} src={SideBarSales} height="45" />
-                                <button className='sideBarButton' onClick={()=>{navigate("/reports")}}>Reports</button>
-                            </div>
-
-                            <hr/>
-
-
-                            <div className="leadContainer settings">
-                                <img style={{backgroundColor:"#E1E5F8", borderRadius:"50%", padding:"8px"}} src={SideBarSettings} height="45" />
-                                <button className='sideBarButton' onClick={()=>{navigate("/settings")}}>Settings</button>
-                            </div>
-
-                            <hr/>
-
-                            
-                        </div>
+                        <div className="sideBar">
+    {sideBarItems.map((item) => (
+        <div key={item.label}>
+            <button className="sideBarButton" onClick={() => navigate(item.path)}>
+                <img
+                    src={item.icon}
+                    className="sideBarIcon"
+                    style={{ backgroundColor: item.bg }}
+                />
+                <span>{item.label}</span>
+            </button>
+            <hr />
+        </div>
+    ))}
+</div>
                 </div>
                 <div className="col-9 main-home" style={{ minWidth: 0 }}>
                     <div style={{display:"flex", flexDirection:"row", justifyContent:"space-between"}}>
@@ -138,7 +120,7 @@ export default function Home() {
     <div className="d-flex justify-content-between align-items-center mb-2">
       <h4 className="pageHeading mb-0">New leads</h4>
       <button
-        className="btn btn-sm btn-outline-secondary"
+        className="btn btn-sm btn-outline-secondary "
         onClick={() => navigate("/allLeads")}
       >
         Show all leads →
@@ -152,11 +134,10 @@ export default function Home() {
         {topNewLeads.map((l) => (
           <li
             key={l._id}
-            className="list-group-item d-flex justify-content-between align-items-center px-0"
-            style={{ cursor: "pointer" }}
+            className="new-lead-item"
             onClick={() => navigate(`/leadById/${l._id}`)}
           >
-            <span>{l.name}</span>
+            <span className="new-lead-name">{l.name}</span>
             <span className="badge rounded-pill text-bg-primary">New</span>
           </li>
         ))}
@@ -180,7 +161,8 @@ export default function Home() {
                     <div>
                         <p style={{border:"2px", padding:"8px", color:"blue"}}>
                             <h2>Quick filter </h2>
-                            <div>
+                            <hr/>
+                            <div className="quickFilterRow">
                                 <button className='quickFilterLead new' onClick={goToNewLead}><img className='filterLogo' src={newLeadLogo}/>New <p className='filterQnt'>{lead.filter((lead)=>lead.status === "New").length}</p></button>
                                 <button className='quickFilterLead contacted' onClick={goToContractedLead}><img className='filterLogo' src={contactedLead}/>Contacted <p className='filterQnt'>{lead.filter((lead)=>lead.status === "Contacted").length}</p></button>
                                 <button className='quickFilterLead qualified' onClick={goToQualifiedLead}><img className='filterLogo' src={qualified}/>Qualified <p className='filterQnt'>{lead.filter((lead)=>lead.status === "Qualified").length}</p></button>

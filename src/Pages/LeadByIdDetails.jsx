@@ -174,6 +174,8 @@ export default function LeadByIdDetails() {
 
     const agentName = salesAgent.find(a => a._id === lead.salesAgent)?.name
 
+    const randomCommentSalesAgent = salesAgent[Math.floor(Math.random() * salesAgent.length)]
+
 
     return (
         <>
@@ -202,71 +204,93 @@ export default function LeadByIdDetails() {
                     </>
                 ): (
                     <div className='d-flex flex-column edit-lead-form'>
-                        <label>
-                            Name : <input className="defaultInputBox" type='text' name='name' value={editLead.name} onChange={handleEditChange} />
-                        </label>
+                        
 
-                        <br/>
-
-                        <label>
-    Agent name :
-    <select className="defaultInputBox" name="salesAgent" value={editLead.salesAgent} onChange={handleEditChange}>
+                        <div className="edit-row">
+                            <label htmlFor="name">Name : </label>
+                            <input id="name" className="lead-field" type="text" name="name" value={editLead.name} onChange={handleEditChange} />
+                        </div>
+                        <div className="edit-row">
+    <label htmlFor="salesAgent">Agent name :</label>
+    <select id="salesAgent" className="lead-field" name="salesAgent" value={editLead.salesAgent} onChange={handleEditChange}>
+        <option value="">Select agent</option>
         {salesAgent?.map(a => <option key={a._id} value={a._id}>{a.name}</option>)}
     </select>
-</label>
+</div>
 
-                        <br/>
 
-                        <label>
-                            Source :
-                            <select className="defaultInputBox" name="source" value={editLead.source} onChange={handleEditChange}>
-                                <option value="Website">Website</option>
-                                <option value="Referral">Referral</option>
+
+<div className="edit-row">
+    <label htmlFor="source">Source</label>
+    <select id="source" className="lead-field" name="source" value={editLead.source} onChange={handleEditChange}>
+        <option value="Website">Website</option>
+        <option value="Referral">Referral</option>
                                 <option value="Cold Call">Cold Call</option>
                                 <option value="Advertisement">Advertisement</option>
                                 <option value="Email">Email</option>
                                 <option value="Other">Other</option>
-                            </select>
-                        </label>
+    </select>
+</div>
 
-                        <br/>
 
-                        <label>
-                            Status :
-                            <select className="defaultInputBox" name="status" value={editLead.status} onChange={handleEditChange}>
+
+<div className="edit-row">
+    <label htmlFor="source">Status : </label>
+    <select className="lead-field" name="status" value={editLead.status} onChange={handleEditChange}>
                                 <option value="New">New</option>
                                 <option value="Contacted">Contacted</option>
                                 <option value="Qualified">Qualified</option>
                                 <option value="Proposal Sent">Proposal Sent</option>
                                 <option value="Closed">Closed</option>
                             </select>
-                        </label>
-
-                        <br/>
+</div>
 
 
-                        <label>
-                            Priority :
-                            <select className="defaultInputBox" name="priority" value={editLead.priority} onChange={handleEditChange}>
+
+<div className="edit-row">
+    <label htmlFor="source">Priority :</label>
+    <select className="lead-field" name="priority" value={editLead.priority} onChange={handleEditChange}>
                                 <option value="High">High</option>
                                 <option value="Medium">Medium</option>
                                 <option value="Low">Low</option>
                             </select>
-                        </label>
+</div>
 
-                        <br/>
 
-                        <label>
-                            Time to Close (days) :
-                            <input  className="defaultInputBox"
+<div className="edit-row">
+    <label htmlFor="source">Time to Close (days) :</label>
+    <input  className="lead-field"
                                 type="number"
                                 name="timeToClose"
                                 value={editLead.timeToClose}
                                 onChange={handleEditChange}
                             />
-                        </label>
+</div>
 
-                        <br/>
+
+
+
+
+
+
+
+
+
+                        
+
+
+
+
+
+                        
+
+                        
+
+
+                        
+
+                        
+
 
                         {saveError && <p className='text-danger'>Failed to save. Try again.</p>}
 
@@ -282,12 +306,16 @@ export default function LeadByIdDetails() {
                 )}
             <hr/>
 
-                <h2>Common Section</h2>
+                <h2>Comment Section</h2>
                 <hr/>
                 {lead.comments?.map((item) => (
                     <div key={item._id}>
-                <small>{new Date(item.createdAt).toLocaleString()}</small>
+                        <div style={{display:"flex", flexDirection:"row",justifyContent:"space-between" }}>
+                            <small>{new Date(item.createdAt).toLocaleString()}</small>
+                            <p>Commented by : {randomCommentSalesAgent && randomCommentSalesAgent?.name}</p>
+                        </div>
             <p>{item.comment}</p>
+            <p>{item.name}</p>
         <hr />
     </div>
 ))}

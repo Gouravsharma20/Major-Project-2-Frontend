@@ -79,6 +79,7 @@ export default function SideBarReport() {
         </button>
     </div>
 
+
     <div>
         <button className="leadStyle" onClick={() => navigate("/leads/leadsClosedBySalesAgent")}> leads closed by sales agent</button>
     </div>
@@ -105,7 +106,11 @@ export default function SideBarReport() {
                                 }}
                                 options={{ maintainAspectRatio: false }}
                             />
+                            <br/>   
+                            <h4>Leads closed and in Pipeline</h4>
                         </div>
+
+                        
 
                         <div className="dataCard leadClosedByAgent">
                             <Bar
@@ -121,6 +126,8 @@ export default function SideBarReport() {
                                 }}
                                 options={{ maintainAspectRatio: false }}
                             />
+                            <br/>   
+                            <h4>Leads closed by sales Agent</h4>
                         </div>
 
                         <div className="dataCard customerCard">
@@ -142,6 +149,8 @@ export default function SideBarReport() {
                                 }}
                                 options={{ maintainAspectRatio: false }}
                             />
+                            <br/>   
+                            <h4>Lead status distribution</h4>
                         </div>
                     </div>
                 </div>
