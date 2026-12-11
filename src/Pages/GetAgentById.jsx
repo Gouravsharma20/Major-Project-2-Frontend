@@ -42,7 +42,7 @@ export default function  GetAgentById() {
 
             setAgentLeads(prev=>prev.map(l=>l._id === leadId ? {...l,...updated,status:"Closed"} : l))
 
-            updatedLeadInList({_id:leadId, status: "Closed"})
+            updateLeadInList({_id:leadId, status: "Closed"})
             
             toast.success("lead closed successfully")
         }catch(err) {

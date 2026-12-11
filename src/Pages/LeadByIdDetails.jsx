@@ -306,7 +306,7 @@ export default function LeadByIdDetails() {
                 )}
             <hr/>
 
-                <h2>Comment Section</h2>
+                <h2 className='pageHeading'>Comment Section</h2>
                 <hr/>
                 {lead.comments?.map((item) => (
                     <div key={item._id}>

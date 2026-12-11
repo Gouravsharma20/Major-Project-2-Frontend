@@ -94,7 +94,7 @@ export default function Home() {
                         <div className="sideBar">
     {sideBarItems.map((item) => (
         <div key={item.label}>
-            <button className="sideBarButton" onClick={() => navigate(item.path)}>
+            <button className={`sideBarButton ${item.label.toLowerCase().replace(" ", "")}`} onClick={() => navigate(item.path)}>
                 <img
                     src={item.icon}
                     className="sideBarIcon"
@@ -146,7 +146,8 @@ export default function Home() {
   </div>
 </div>  
                     <div>
-                        <h2 style={{border:"2px" , display: "inline-block", padding:"8px", color:"blue"}}>Lead status</h2>
+                        <h2 className='pageHeading'>Lead status</h2>
+                        <hr/>
                         <div className='leadStatusRow new'><img src={newLeadLogo}/> New:<b> {lead.filter((lead)=>lead.status === "New").length}</b> Leads</div>
                         <hr/>
                         <div className='leadStatusRow contacted' style={{cursor:"pointer"}}><img src={contactedLead}/> Contacted:<b> {lead.filter((lead)=>lead.status === "Contacted").length}</b> Leads</div>
@@ -160,7 +161,7 @@ export default function Home() {
                     </div>
                     <div>
                         <p style={{border:"2px", padding:"8px", color:"blue"}}>
-                            <h2>Quick filter </h2>
+                            <h2 className='pageHeading'>Quick filter </h2>
                             <hr/>
                             <div className="quickFilterRow">
                                 <button className='quickFilterLead new' onClick={goToNewLead}><img className='filterLogo' src={newLeadLogo}/>New <p className='filterQnt'>{lead.filter((lead)=>lead.status === "New").length}</p></button>

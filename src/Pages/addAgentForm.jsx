@@ -38,14 +38,24 @@ async function addAgent(agentData) {
 export default function AddagentForm() {
     const navigate = useNavigate()
     const {setSalesLoading,setSalesAgent} = useContext(LeadContext)
-    // const [agent,setAgent] = useState(null)
-    // const [agentLoading,setAgentLoading] = useState(true)
     const [name,setName] = useState("")
     const [email,setEmail] = useState("")
 
    
 
     const handleSubmit = async () => {
+
+        if (!email || !name) {
+            toast.error("email and name are required to add agent")
+            return
+        }
+
+         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(email)) {
+            toast.error("please eneter valid email")
+            return
+        }
         
         setSalesLoading(true)
         try {

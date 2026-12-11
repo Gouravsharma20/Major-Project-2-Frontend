@@ -10,7 +10,7 @@
 .sideBarButton {
   display: flex;
   align-items: center;
-  gap: 94px;
+  justify-content: space-around;
   width: 100%;
   padding: 10px 16px;
   background: #f1f3f9;
@@ -24,9 +24,24 @@
   transition: background 0.15s;
 }
 
+.sideBarButton.leads      { --status-baground: #E8EEFC; --status-color: #6a9de0; }
+.sideBarButton.sales { --status-baground: #EEE8FC ; --status-color: #7048E8; }
+.sideBarButton.agents { --status-baground: #E6F4EA; --status-color: #2F9E5B ; }
+.sideBarButton.reports  { --status-baground: #FDEEE6; --status-color: #E8590C; }
+.sideBarButton.settings   { --status-baground: #E1E5F8; --status-color: #8f9ff0; }
+
 .sideBarButton:hover {
-  background: #e4e8f4;
+    background-color: var(--status-baground);
+    border-color: var(--status-color);  
+    color: var(--status-color);
+    box-shadow: 0 2px 8px var(--status-baground);
 }
+
+
+
+/* .sideBarButton:hover {
+  background: #e4e8f4;
+} */
 
 .sideBarIcon {
   width: 45px;
@@ -41,11 +56,12 @@
   align-items: center;
   padding: 20px;
   gap: 8px;
+  padding: 12px 22px;
   color: black;
   font-weight: 600;
   font-size: 1rem;
   text-decoration: none;
-  border: none;
+  border: 1.5px;
   border-radius: 10px;
   cursor: pointer;
   transition: transform 0.15s, box-shadow 0.15s;
@@ -54,10 +70,10 @@
 .add-lead-btn:hover {
   color: black;
   transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.35);
 }
 
 .add-lead-btn:active {
+outline: 3px solid rgba(37, 99, 235, 0.35);
   transform: translateY(0);
 }
 
@@ -115,7 +131,7 @@
 
 .quickFilterRow {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));  /* five equal columns, always one row */
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 16px;
     margin-top: 16px;
 }
