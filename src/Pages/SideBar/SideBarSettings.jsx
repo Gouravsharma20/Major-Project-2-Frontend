@@ -11,10 +11,34 @@ import BackLink from "../../Components/BackLink"
 
 
 export default function SideBarSettings() {
-    const { lead,salesAgent } = useContext(LeadContext)
+    const { lead,salesAgent,removeLeadFromList } = useContext(LeadContext)
+
+    const [deletingId,setDeletingId] = useState(null)
 
     if (lead.length === 0) {
         return <h2>No leads found ...</h2>
+    }
+
+   
+
+    async function deleteLead(leadId) {
+        if (!window.confirm("Delete this lead? This cannot be undone.")) return
+
+        setDeletingId(leadId)
+
+        try {
+            const response = await fetch(`https://major-project-2-backend-ecru.vercel.app/leads/deleteLead/${leadId}`, { method : "DELETE" })
+            if (!response.ok) {
+                throw new Error("Failed to delete lead")
+            }
+            removeLeadFromList(leadId)
+            toast.success("Lead deleted successfully")
+        } catch(err) {
+            console.log("error deleteing lead",err)
+            toast.error("an error occured while delteing lead")
+        } finally {
+            setDeletingId(null)
+        }
     }
     
 
@@ -63,12 +87,13 @@ export default function SideBarSettings() {
                                             </span>
                                         </td>
                                         <td>
-                                            <Link
-                                                to={`/leadById/${item._id}`}
-                                                className="btn btn-sm btn-primary"
-                                            >
-                                                Delete lead
-                                            </Link>
+                                            <button
+    onClick={() => deleteLead(item._id)}
+    disabled={deletingId === item._id}
+    className="btn btn-sm btn-outline-danger"
+>
+    {deletingId === item._id ? "Deleting..." : "Delete lead"}
+</button>
                                         </td>
                                     </tr>
                                 ))}

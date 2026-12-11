@@ -177,6 +177,10 @@ function updateLeadInList(updatedLead) {
     setLead(prevList => prevList.map(leadItem => leadItem._id === updatedLead._id ? {...leadItem, ...updatedLead} : leadItem))   
 }
 
+function removeLeadFromList(leadId) {
+    setLead(prev => prev.filter(l => l._id !== leadId))
+}
+
  
 
 
@@ -191,7 +195,8 @@ function updateLeadInList(updatedLead) {
       setSalesAgent,
       setSalesLoading,
       addLeadToList,
-      setSalesAgentLoading
+      setSalesAgentLoading,
+      removeLeadFromList
       }}>
       <BrowserRouter>
       <div className="d-flex flex-column min-vh-100">
