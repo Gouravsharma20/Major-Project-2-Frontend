@@ -90,24 +90,6 @@ function App() {
   },[])
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   // get all sales data
 
   async function allSales() {
@@ -181,6 +163,10 @@ function removeLeadFromList(leadId) {
     setLead(prev => prev.filter(l => l._id !== leadId))
 }
 
+function removeAgentFromList(agentId) {
+    setSalesAgent(prev => prev.filter(agent => agent._id !== agentId))
+}
+
  
 
 
@@ -196,7 +182,8 @@ function removeLeadFromList(leadId) {
       setSalesLoading,
       addLeadToList,
       setSalesAgentLoading,
-      removeLeadFromList
+      removeLeadFromList,
+      removeAgentFromList
       }}>
       <BrowserRouter>
       <div className="d-flex flex-column min-vh-100">

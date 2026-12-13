@@ -11,9 +11,11 @@ import BackLink from "../../Components/BackLink"
 
 
 export default function SideBarSettings() {
-    const { lead,salesAgent,removeLeadFromList } = useContext(LeadContext)
+    const { lead,salesAgent,removeLeadFromList,removeAgentFromList } = useContext(LeadContext)
 
     const [deletingId,setDeletingId] = useState(null)
+
+    const [deleteAgentId,setDeleteAgentId] = useState(null)
 
     if (lead.length === 0) {
         return <h2>No leads found ...</h2>
@@ -40,6 +42,30 @@ export default function SideBarSettings() {
             setDeletingId(null)
         }
     }
+
+    async function deleteSalesAgent(agentId) {
+        if (!window.confirm("Delete this sales agent? This cannot be undone.")) return
+
+        setDeleteAgentId(agentId)
+
+        try {
+            const res = await fetch(`https://major-project-2-backend-ecru.vercel.app/agent/deleteAgent/${agentId}`,{method:"DELETE"})
+
+            if (!res.ok) {
+                throw new Error("failed to delete agent")
+            }
+
+            removeAgentFromList(agentId)
+            toast.success("Agent deleted successfully ")
+
+        } catch(err) {
+            toast.error("an error occured while deleting agent")
+        } finally {
+            setDeleteAgentId(null)
+        }
+    }
+
+    const onlyThreeLead = lead.slice(0,3)
     
 
     return (
@@ -69,7 +95,7 @@ export default function SideBarSettings() {
                             </thead>
 
                             <tbody>
-                                {lead.map((item, index) => (
+                                {onlyThreeLead.map((item, index) => (
                                     <tr key={item._id}>
                                         <td>{index + 1}</td>
                                         <td>{item.name}</td>
@@ -101,7 +127,7 @@ export default function SideBarSettings() {
                         </table>
                     </div>
                     <div>
-                    <h2>list of all sales agent</h2>
+                    <h2 className="pageHeading">list of all sales agent</h2>
                     <table className="table table-hover table-bordered align-middle">
                             <thead className="table-dark">
                                 <tr>
@@ -118,9 +144,13 @@ export default function SideBarSettings() {
                                         <td>{item.name}</td>
                                         <td>{item.email}</td>
                                         <td>
-                                            <Link to={`/agent/${item._id}`} className="btn btn-sm btn-primary">
-                                                View Leads 
-                                            </Link>
+                                            <button
+    onClick={() => deleteSalesAgent(item._id)}
+    disabled={deleteAgentId === item._id}
+    className="btn btn-sm btn-outline-danger"
+>
+    {deleteAgentId === item._id ? "Deleting..." : "Delete sales agent"}
+</button>
                                         </td>
                                     </tr>
                                 ))}
